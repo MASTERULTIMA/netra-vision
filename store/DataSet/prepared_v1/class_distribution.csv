@@ -1,0 +1,7 @@
+regime,split,total_images,total_boxes,chair_boxes,table_boxes,sofa_boxes,bed_boxes,cabinet_boxes,chair_pct,table_pct,sofa_pct,bed_pct,cabinet_pct,imbalance_ratio_max_min
+original_uncleaned,all,17864,37929,33420,472,2234,1585,218,88.11%,1.24%,5.89%,4.18%,0.57%,153.3:1
+rebuilt_leak_free_full,train,12474,26522,23451,318,1473,1124,156,88.42%,1.20%,5.55%,4.24%,0.59%,150.3:1
+rebuilt_leak_free_full,val,2701,5766,5017,92,395,231,31,87.01%,1.60%,6.85%,4.01%,0.54%,161.8:1
+rebuilt_leak_free_full,test,2689,5641,4952,62,366,230,31,87.79%,1.10%,6.49%,4.08%,0.55%,159.7:1
+capped_chair_sampling,train_projected,3600,6689,3618,318,1473,1124,156,54.09%,4.75%,22.02%,16.80%,2.33%,23.2:1
+class_aware_oversampling,train_projected,5736,10140,3685,968,2445,2418,624,36.34%,9.55%,24.11%,23.85%,6.15%,5.9:1

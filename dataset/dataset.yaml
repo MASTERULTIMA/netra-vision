@@ -1,0 +1,11 @@
+# NETRA-VISION: Phase 1A Dataset Configuration (YOLOv11)
+path: ../dataset
+train: train/images
+val: val/images
+test: test/images
+
+nc: 3
+names:
+  0: tactile_paving
+  1: pothole
+  2: pole_bollard

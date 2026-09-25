@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">NETRA-VISION</string>
+    <string name="camera_permission_required">Izin kamera diperlukan untuk sistem pemandu visual NETRA-VISION.</string>
+    <string name="grant_permission">Berikan Izin Kamera</string>
+    <string name="hazard_clear">Jalur Bersih</string>
+    <string name="hazard_warning">Peringatan: Rintangan Mendekat</string>
+    <string name="hazard_critical">BAHAYA KRITIS: BERHENTI</string>
+</resources>

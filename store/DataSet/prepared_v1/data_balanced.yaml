@@ -1,0 +1,13 @@
+# NETRA-VISION Indoor Perception Dataset - Class-Balanced Intervention
+path: D:/Documents/S5/SC/Project/store/DataSet/prepared_v1
+train: train_balanced/images
+val: val/images
+test: test/images
+
+nc: 5
+names:
+  0: Chair
+  1: Table
+  2: Sofa
+  3: Bed
+  4: Cabinet

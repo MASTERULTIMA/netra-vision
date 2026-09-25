@@ -1,0 +1,143 @@
+# ==============================================================================
+# NETRA-VISION Repository .gitignore
+# Strictly prevents binary weights, raw media, sensitive data, build outputs,
+# and private datasets from entering version control.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 0. Local Documentation & Vault Exclusions
+# ------------------------------------------------------------------------------
+/obsidian/
+/Docs/
+/DOCS/
+
+# ------------------------------------------------------------------------------
+# 1. Android & Gradle Build Artifacts
+# ------------------------------------------------------------------------------
+.gradle/
+build/
+app/build/
+**/build/
+*.apk
+*.aab
+*.ap_
+*.dex
+local.properties
+.bundle/
+
+# ------------------------------------------------------------------------------
+# 2. IDE & Editor Metadata
+# ------------------------------------------------------------------------------
+.idea/
+.vscode/
+.claude/
+*.iml
+*.iws
+*.ipr
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ------------------------------------------------------------------------------
+# 3. Security, Credentials & Local Environments
+# ------------------------------------------------------------------------------
+*.key
+*.keystore
+*.jks
+*.p12
+*.pem
+secrets.xml
+google-services.json
+GoogleService-Info.plist
+.env
+.env.*
+
+# ------------------------------------------------------------------------------
+# 4. Python & Jupyter Caches
+# ------------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv/
+.ipynb_checkpoints/
+*.egg-info/
+dist/
+
+# ------------------------------------------------------------------------------
+# 5. Machine Learning Models & Training Runs
+# (Model weights must be distributed via GitHub Releases or LFS, not committed)
+# ------------------------------------------------------------------------------
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.engine
+*.bin
+*.weights
+*.h5
+runs/
+**/runs/
+wandb/
+
+# ------------------------------------------------------------------------------
+# 6. Large Archives & Staging Files
+# ------------------------------------------------------------------------------
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+*.bz2
+
+# ------------------------------------------------------------------------------
+# 7. Raw Media & Dataset Privacy Exclusions (UU PDP No. 27/2022)
+# Strictly prevents unblurred, privacy-sensitive, or unverified images/videos
+# ------------------------------------------------------------------------------
+# All raw image and video formats across dataset folders
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.webp
+*.tiff
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Staging and raw collection directories
+dataset/raw/
+dataset/raw/**
+dataset/staging/
+dataset/staging/**
+**/raw/
+**/staging/
+
+# Unscrubbed or unblurred image patterns
+*_unblurred.*
+*_unblurred_*
+*_raw.*
+*_raw_*
+*unscrubbed*
+
+# Raw indoor dataset partitions
+store/DataSet/train/
+store/DataSet/valid/
+store/DataSet/test/
+store/DataSet/prepared_v1/train/
+store/DataSet/prepared_v1/train_balanced/
+store/DataSet/prepared_v1/val/
+store/DataSet/prepared_v1/test/
+store/DataSet/prepared_v1/original_test/
+
+# Temporary files
+*.tmp
+*.bak
+*~

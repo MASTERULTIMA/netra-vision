@@ -1,0 +1,21 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 15
+names:
+  0: 'Chair'
+  1: 'Table'
+  2: 'Sofa'
+  3: 'Bed'
+  4: 'Cabinet'
+  5: 'Television'
+  6: 'Laptop'
+  7: 'Jendela'
+  8: 'Fan'
+  9: 'Lamp'
+  10: 'Bottle'
+  11: 'Book'
+  12: 'Trash bin'
+  13: 'Tanaman'
+  14: 'Person'
