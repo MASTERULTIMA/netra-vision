@@ -1,149 +1,91 @@
 # NETRA-VISION
 
-Edge-AI Multimodal Assistive System for Blind and Visually Impaired Navigation Using YOLO11 Nano and 3D Spatial Audio Feedback.
+**An offline, on-device camera assistant that tells blind and low-vision users, in Indonesian, what objects are around them.**
 
----
+NETRA-VISION runs a YOLO11n object detector directly on an Android phone. The user points the phone (or wears it on the chest) and taps to scan. The app names the objects it found and where they are (left, centre or right), in spoken Indonesian. No image leaves the phone, and no internet connection is needed.
 
-## 1. Project Overview
+> NETRA-VISION is a supplementary aid. It does **not** replace the white cane, a guide dog, or orientation and mobility training, and it is not validated for independent mobility.
 
-NETRA-VISION is an assistive mobile navigation system engineered for blind and visually impaired individuals (*tunanetra*). The system transforms a standard smartphone mounted on a chest harness (approximately 75-degree angle of inclination) into an artificial vision instrument, and utilizes bone-conduction headphones as an intuitive 3D spatial hearing aid.
+## The problem
 
-The system is designed for strictly offline, on-device execution to ensure deterministic low-latency performance, complete user privacy, and reliability in network-denied environments.
+Many people in Indonesia live with visual impairment. Camera assistants often need a network connection or upload photos to a server, and a spoken answer can easily claim things the model cannot know, such as "the path is clear", which is dangerous for someone relying on it.
 
-### Core Architectural Pillars
-- **Vision Ingestion**: Android Jetpack CameraX `ImageAnalysis` running non-blocking image acquisition at 30 frames per second with `STRATEGY_KEEP_ONLY_LATEST`.
-- **Object Perception**: Dual-track perception utilizing YOLO11 Nano INT8 quantization targeting sub-35 millisecond mobile inference.
-- **Spatial Geometry & Depth**: Monocular pinhole geometric depth estimation integrated with 6-axis IMU complementary pitch and roll filtering.
-- **Acoustic Feedback**: Pure Kotlin binaural spatial audio engine (`AudioTrack` and `SoundPool`) utilizing interaural level differences (ILD) and rhythmic earcons rather than continuous, cognitively fatiguing synthetic speech.
-- **Dynamic Contextual Modes**:
-  1. *Navigation Mode*: Multi-height physical obstacle avoidance (ground hazards, chest-level barriers, overhead obstacles).
-  2. *Room Identifier Mode*: Contextual environment categorization using landmark heuristics and doorplate text recognition.
-  3. *Find My Item Mode*: Targeted acoustic radar locating personal items on physical surfaces.
+## What the app does
 
----
+| Mode | What it does |
+| :-- | :-- |
+| **Navigasi** | One photo per tap, or an automatic scan every 3 s. Names objects from 23 COCO classes (people, vehicles, street furniture, animals, furniture) with a coarse left/centre/right position. |
+| **Cari Barang** (find my item) | The user picks one of ten items (bottle, cup or glass, phone, remote, book, laptop, backpack, handbag, umbrella, scissors) and hears whether it is visible in the photo. |
+| **Bahaya Khusus** (special hazards) | Lists the hazards the app *cannot* detect yet (doors, stairs, potholes, tactile paving, ...), so users are not misled. |
 
-## 2. Current Project Status
+What makes it safe to rely on:
 
-| Subsystem | Milestone Status | Details |
-| :--- | :--- | :--- |
-| **Obsidian Vault & Governance** | Operational | 12-section modular vault with architectural decision records (ADR-001 through ADR-013), risk register, and session logs. |
-| **Android Milestone 1 Prototype** | Verified | Built using Kotlin, Jetpack Compose, CameraX, and Clean Architecture. Verified on Android Virtual Device (API 34) with 11/11 passing unit tests. |
-| **Outdoor Dataset (Phase 1A)** | Scaffolding Ready (Collection Pending) | Specification approved for three primary classes: `tactile_paving`, `pothole`, `pole_bollard`. External supplementary data staged in quarantine. Pilot field collection is pending. |
-| **Indoor Dataset (`prepared_v1`)** | Prepared & Validated | Raw dataset audited and preserved. Pruned to 5 active annotated classes (`Chair`, `Table`, `Sofa`, `Bed`, `Cabinet`). Re-split by root image family with 0.00% cross-split leakage. |
-| **Model Retraining** | Pending Execution | Controlled experiment protocol prepared (Natural Baseline vs. Balanced Intervention). Google Colab T4 deployment notebook configured with mandatory 1-epoch smoke test gates. Training has not yet been executed. |
-| **TFLite Mobile Integration** | Pending Model Training | Real-time TFLite runner integration deferred until model validation passes on the zero-leakage test benchmark. |
+- **Fully offline.** LiteRT (TFLite) inference on the phone CPU. Photos are processed in memory and the camera's temporary file is deleted right after reading. The app code makes no network calls.
+- **A factuality gate on every spoken sentence** ([`fact_gate.dart`](app/lib/explain/fact_gate.dart)). A sentence is rejected if it claims safety, a free path, a distance or a movement instruction, or names an object the detector did not report. There is no language model in the app.
+- **Indonesian voice only.** If no offline Indonesian voice is installed, the app shows a message instead of falling back to English.
+- **Honest failure.** If the model fails to load, the app says the detector is unavailable. It never substitutes a fake result.
+- **Model integrity.** The packaged model's SHA-256 is checked at load.
 
----
+## Try it
 
-## 3. Repository Structure
+1. Download `app-debug.apk` from the [latest Release](https://github.com/MASTERULTIMA/netra-vision/releases/latest) and install it on an Android phone.
+2. Install the Indonesian offline voice: Android Settings > Text-to-speech output > Google engine settings > Install voice data > Indonesian (Indonesia).
+3. Open the app, allow camera access, choose a mode and tap **PINDAI SEKITAR**.
+
+To build from source, see [`app/README.md`](app/README.md). The model file is not in Git; it is attached to the Release.
+
+## How it works
 
 ```
-netra-vision/
-├── app/                         # Android application source code
-│   ├── src/main/java/           # Kotlin Clean Architecture implementation
-│   │   ├── core/                # CameraManager and AudioAlertEngine
-│   │   ├── data/                # Data models and state structures
-│   │   ├── domain/              # SpatialGeometry and detector interfaces
-│   │   └── presentation/        # Jetpack Compose UI, HUD overlay, ViewModel
-│   └── src/test/java/           # JVM unit tests (Geometry, Audio, Detector)
-│
-├── dataset/                     # Outdoor hazard dataset pipeline (Phase 1A)
-│   ├── dataset.yaml             # YOLO dataset specification (3 outdoor classes)
-│   ├── collection_log.csv       # Field data collection registry
-│   ├── metadata/                # Provenance records and privacy audit logs
-│   └── scripts/                 # Data staging and Haar cascade privacy filters
-│
-├── store/                       # Indoor perception workspace
-│   └── DataSet/
-│       ├── data.yaml            # Legacy configuration
-│       ├── train.py             # Baseline training script
-│       └── prepared_v1/         # Cleaned, zero-leakage indoor dataset workspace
-│           ├── data_natural.yaml       # Natural distribution config (88.4% Chair)
-│           ├── data_balanced.yaml      # Class-balanced intervention config (6.4:1 ratio)
-│           ├── data_original_test.yaml # Preserved legacy test benchmark config
-│           ├── train_indoor.py         # Unified local training CLI
-│           └── train_indoor_colab.ipynb# Turnkey Google Colab T4 training notebook
-│
-├── obsidian/                    # Complete engineering knowledge vault
-│   ├── 00 Project Overview/     # Executive summary and foundational documents
-│   ├── 01 Requirements/         # Functional and non-functional specifications
-│   ├── 02 Architecture/         # Subsystem pipeline designs and geometry formulas
-│   ├── 03 MVP Roadmap/          # Phased engineering gates
-│   ├── 04 Decisions Log/        # Architecture Decision Records (ADR-001 to ADR-013)
-│   ├── 05 Testing Plan/         # Five-tier verification pyramid and latency budgets
-│   ├── 06 Risk Register/        # Failure mode analysis and mitigation strategies
-│   ├── 07 Session Log/          # Chronological engineering logs (Sessions 01 to 12)
-│   ├── 08 Implementation Plan/  # Staged execution milestones
-│   └── 09 Dataset/              # Dataset specifications, field checklists, class guides
-│
-├── Docs/                        # Formal technical proposal and documentation
-├── build.gradle.kts             # Root Gradle build script
-├── settings.gradle.kts          # Gradle settings
-├── gradlew, gradlew.bat         # Gradle wrapper executables
-└── README.md                    # Project documentation
+Camera photo ─► letterbox + normalise ─► YOLO11n (LiteRT, CPU) ─► decode + NMS
+      ─► mode filter (Navigasi / Cari Barang) ─► left/centre/right position
+      ─► Indonesian sentence ─► factuality gate ─► offline Indonesian TTS
 ```
 
----
+- **App:** Flutter (Android), `camera`, `flutter_litert` 3.9.4, `flutter_tts`.
+- **Model:** official YOLO11n COCO weights exported to FP32 TFLite (10.8 MB), with parity tests against the PyTorch reference (same classes, score within 0.02, box within 2 px).
+- **Tests:** host tests run the real LiteRT interpreter, plus an on-device integration test.
 
-## 4. Setup and Installation
+## Research behind it
 
-### Prerequisites
-- **Java Development Kit (JDK)**: JDK 17 (recommended: Microsoft OpenJDK 17 or Eclipse Adoptium 17).
-- **Android SDK**: API Level 34 (Android 14) with Android SDK Build-Tools 34.0.0.
-- **Python**: Python 3.10.x for dataset preparation and training scripts.
-- **Git**: Git 2.30+ with line-ending normalization.
+The [`ml/`](ml/) folder holds the deep learning work, as six self-contained notebooks:
 
-### Building the Android Application
-```powershell
-# Verify Gradle wrapper and run unit tests
-./gradlew test
+| Notebook | Result |
+| :-- | :-- |
+| `00_Arsitektur_YOLO11n` | YOLO11n rebuilt from scratch in PyTorch; the official weights load and outputs match. |
+| `01_Segmentasi_SANPO` | MobileNetV3 + LR-ASPP walkable-surface segmentation on SANPO (ImageNet vs random init). Groundwork for navigation; not in the app. |
+| `02_Pothole_YOLO11n` | Pothole detection, mAP50 0.952 on test. Test photos are top-down, so it is not yet validated for a chest camera and stays out of the app. |
+| `03_Indoor_OpenImages_YOLO11n` | Fine-tuning on Open Images chair/couch/bed gave no measurable gain over COCO (mean AP50 0.672 vs 0.675; all 95% bootstrap CIs contain 0). The app keeps the COCO model. |
+| `04_Pintu_YOLO11n` | Door detection, AP50 0.481. Did not pass the acceptance criteria, so it is not shipped. |
+| `05_Studi_Kasus_Indoor_Lama` | A case study in label errors: metrics looked fine, but the labels were wrong. |
 
-# Assemble debug APK
-./gradlew assembleDebug
+We report negative results too: a model only enters the app if it passes its criteria.
 
-# Install on a connected physical device or running emulator
-./gradlew installDebug
+![A/B: COCO vs fine-tuned](docs/diagrams/yolo11n-ab-delta-ap50-ci.svg)
+
+## Roadmap
+
+```
+Data SANPO ✓ ─► Segmentation model ✓ ─► Export + offline replay ✓ ─► Pilot S0 (now) ─► Data v1 ─► Shadow mode ─► Navigation
 ```
 
-### Running Unit Tests
-The project includes unit test coverage across spatial geometry, audio panning, and mock inference:
-```powershell
-./gradlew testDebugUnitTest --info
+1. **Pilot S0:** chest-camera recordings from Indonesian sidewalks, human-labelled, to test whether the segmentation model transfers.
+2. **v1:** at least 800 frames from 6 locations, retrain, evaluate on held-out data.
+3. **Shadow mode in the app:** the navigation model runs and logs but stays silent; latency and thermal tests on phones.
+4. **Review with O&M instructors and blind users** before any navigation guidance is spoken.
+
+More diagrams are in [`docs/diagrams/`](docs/diagrams/) (camera geometry, testing plan, risk matrix).
+
+## Repository layout
+
+```
+app/    Flutter Android app (product)
+ml/     Training and evaluation notebooks, sources, dataset scripts and metadata
+docs/   Diagrams
 ```
 
----
+Datasets, recordings and trained weights other than the app model are not in this repository, for privacy (UU PDP No. 27/2022) and dataset licence reasons. Dataset sources and licences are listed in [`ml/dataset/metadata/sources.csv`](ml/dataset/metadata/sources.csv).
 
-## 5. Dataset Governance and Privacy Policy
+## Licence
 
-This project strictly adheres to Indonesian Personal Data Protection legislation (UU PDP No. 27/2022) and international research ethics:
-- **Zero Raw Media in Version Control**: No raw, unblurred, or privacy-sensitive images or video files are permitted in this Git repository. All media directories (`raw/`, `staging/`, dataset partitions) are excluded via `.gitignore`.
-- **Public Space Privacy Filtering**: Any field-collected imagery containing readable vehicle license plates or identifiable human faces must undergo multi-stage automated face/plate blurring before entering any shared training set.
-- **Separation of Benchmarks**: The original legacy test data is quarantined in `prepared_v1/original_test/` and is strictly prohibited from being used for hyperparameter tuning or model selection.
-- **Zero-Leakage Splitting**: Splits must be grouped strictly by base scene roots (`root_family`) to ensure no augmented variation of an image crosses between training, validation, and testing partitions.
-
----
-
-## 6. Model Training Workflow
-
-Training is executed via Google Colab on a Tesla T4 GPU (or locally on a CUDA-capable GPU):
-
-1. **Dataset Packaging**: The prepared dataset is packaged into `store/DataSet/prepared_v1.zip` for single-archive upload.
-2. **Notebook Staging**: Open `store/DataSet/prepared_v1/train_indoor_colab.ipynb` in Google Colab.
-3. **Mandatory Smoke Test Gate**:
-   - Run 1-epoch smoke test on `data_natural_colab.yaml`.
-   - Run 1-epoch smoke test on `data_balanced_colab.yaml`.
-   - Confirm all 5 classes load and validation/test paths are verified identical.
-   - If either smoke test fails, execution halts immediately.
-4. **Full 50-Epoch Sequential Execution**:
-   - Experiment 1: Natural baseline (`data_natural_colab.yaml`).
-   - Experiment 2: Balanced intervention (`data_balanced_colab.yaml`).
-5. **Evaluation**: Both models are evaluated on the identical zero-leakage test set (`test/`) and post-hoc evaluated on `original_test/`.
-6. **Artifact Export**: Model weights (`best.pt`), training curves, and confusion matrices are exported. Mobile TFLite INT8 conversion is performed post-evaluation.
-
----
-
-## 7. License and Acknowledgments
-
-This project is developed as an engineering initiative for the Fifth Semester Soft Computing and Deep Learning curriculum, targeting applied edge-AI assistance for visually impaired individuals.
-
-All architectural decisions, session logs, and technical notes are documented in the internal `obsidian/` knowledge base.
+AGPL-3.0, because the app ships a model exported from Ultralytics YOLO11n (AGPL-3.0). See [`LICENSE`](LICENSE). Test image attribution: [`app/test/fixtures/ATTRIBUTION.md`](app/test/fixtures/ATTRIBUTION.md).

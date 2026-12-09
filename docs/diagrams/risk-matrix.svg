@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 560" width="700" height="560" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>NETRA-VISION risk matrix (probability x impact)</title>
+  <rect x="0" y="0" width="700" height="560" rx="14" fill="#ffffff"/>
+  <text x="370" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#1f2937">Risk matrix — probability × impact</text>
+  <!-- grid origin: x0=120, y0=60, cell 100x84; columns P1..P5 left->right; rows I5..I1 top->bottom -->
+  <!-- score bands: Critical >=16 #dc2626, High 10-15 #f97316, Medium 5-9 #facc15, Low 1-4 #86efac -->
+  <!-- row I5 -->
+  <rect x="120" y="60"  width="100" height="84" fill="#facc15"/>
+  <rect x="220" y="60"  width="100" height="84" fill="#f97316"/>
+  <rect x="320" y="60"  width="100" height="84" fill="#f97316"/>
+  <rect x="420" y="60"  width="100" height="84" fill="#dc2626"/>
+  <rect x="520" y="60"  width="100" height="84" fill="#dc2626"/>
+  <!-- row I4 -->
+  <rect x="120" y="144" width="100" height="84" fill="#86efac"/>
+  <rect x="220" y="144" width="100" height="84" fill="#facc15"/>
+  <rect x="320" y="144" width="100" height="84" fill="#f97316"/>
+  <rect x="420" y="144" width="100" height="84" fill="#dc2626"/>
+  <rect x="520" y="144" width="100" height="84" fill="#dc2626"/>
+  <!-- row I3 -->
+  <rect x="120" y="228" width="100" height="84" fill="#86efac"/>
+  <rect x="220" y="228" width="100" height="84" fill="#facc15"/>
+  <rect x="320" y="228" width="100" height="84" fill="#facc15"/>
+  <rect x="420" y="228" width="100" height="84" fill="#f97316"/>
+  <rect x="520" y="228" width="100" height="84" fill="#f97316"/>
+  <!-- row I2 -->
+  <rect x="120" y="312" width="100" height="84" fill="#86efac"/>
+  <rect x="220" y="312" width="100" height="84" fill="#86efac"/>
+  <rect x="320" y="312" width="100" height="84" fill="#facc15"/>
+  <rect x="420" y="312" width="100" height="84" fill="#facc15"/>
+  <rect x="520" y="312" width="100" height="84" fill="#f97316"/>
+  <!-- row I1 -->
+  <rect x="120" y="396" width="100" height="84" fill="#86efac"/>
+  <rect x="220" y="396" width="100" height="84" fill="#86efac"/>
+  <rect x="320" y="396" width="100" height="84" fill="#86efac"/>
+  <rect x="420" y="396" width="100" height="84" fill="#86efac"/>
+  <rect x="520" y="396" width="100" height="84" fill="#facc15"/>
+  <!-- grid lines -->
+  <g stroke="#ffffff" stroke-width="3">
+    <line x1="220" y1="60" x2="220" y2="480"/><line x1="320" y1="60" x2="320" y2="480"/>
+    <line x1="420" y1="60" x2="420" y2="480"/><line x1="520" y1="60" x2="520" y2="480"/>
+    <line x1="120" y1="144" x2="620" y2="144"/><line x1="120" y1="228" x2="620" y2="228"/>
+    <line x1="120" y1="312" x2="620" y2="312"/><line x1="120" y1="396" x2="620" y2="396"/>
+  </g>
+  <!-- risk chips (positions from register table) -->
+  <g font-size="15" font-weight="700" text-anchor="middle">
+    <!-- P4 x I4 = 16 : R-01, R-02 -->
+    <rect x="432" y="160" width="76" height="24" rx="12" fill="#111827"/><text x="470" y="177" fill="#ffffff">R-01</text>
+    <rect x="432" y="190" width="76" height="24" rx="12" fill="#111827"/><text x="470" y="207" fill="#ffffff">R-02</text>
+    <!-- P3 x I4 = 12 : R-03, R-04, R-05 -->
+    <rect x="332" y="150" width="76" height="22" rx="11" fill="#111827"/><text x="370" y="166" fill="#ffffff">R-03</text>
+    <rect x="332" y="176" width="76" height="22" rx="11" fill="#111827"/><text x="370" y="192" fill="#ffffff">R-04</text>
+    <rect x="332" y="202" width="76" height="22" rx="11" fill="#111827"/><text x="370" y="218" fill="#ffffff">R-05</text>
+    <!-- P3 x I5 = 15 : R-06 -->
+    <rect x="332" y="90" width="76" height="24" rx="12" fill="#111827"/><text x="370" y="107" fill="#ffffff">R-06</text>
+    <!-- P2 x I3 = 6 : R-07 -->
+    <rect x="232" y="258" width="76" height="24" rx="12" fill="#111827"/><text x="270" y="275" fill="#ffffff">R-07</text>
+  </g>
+  <!-- axes labels -->
+  <g font-size="14" fill="#374151" text-anchor="middle">
+    <text x="170" y="502">1</text><text x="270" y="502">2</text><text x="370" y="502">3</text><text x="470" y="502">4</text><text x="570" y="502">5</text>
+    <text x="370" y="528" font-weight="700">PROBABILITY</text>
+    <text x="104" y="108">5</text><text x="104" y="192">4</text><text x="104" y="276">3</text><text x="104" y="360">2</text><text x="104" y="444">1</text>
+  </g>
+  <text x="62" y="270" font-size="14" font-weight="700" fill="#374151" text-anchor="middle" transform="rotate(-90 62 270)">IMPACT</text>
+  <!-- legend -->
+  <g font-size="12" fill="#374151">
+    <rect x="634" y="80"  width="14" height="14" fill="#dc2626"/><text x="652" y="92">Critical</text>
+    <text x="652" y="106" fill="#6b7280">16–25</text>
+    <rect x="634" y="130" width="14" height="14" fill="#f97316"/><text x="652" y="142">High</text>
+    <text x="652" y="156" fill="#6b7280">10–15</text>
+    <rect x="634" y="180" width="14" height="14" fill="#facc15"/><text x="652" y="192">Medium</text>
+    <text x="652" y="206" fill="#6b7280">5–9</text>
+    <rect x="634" y="230" width="14" height="14" fill="#86efac"/><text x="652" y="242">Low</text>
+    <text x="652" y="256" fill="#6b7280">1–4</text>
+  </g>
+</svg>

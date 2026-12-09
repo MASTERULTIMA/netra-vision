@@ -1,6 +1,0 @@
-<resources>
-    <style name="Theme.NetraVision" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:statusBarColor">#FF000000</item>
-        <item name="android:navigationBarColor">#FF000000</item>
-    </style>
-</resources>

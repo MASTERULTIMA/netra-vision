@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>NETRA-VISION five-tier testing pyramid</title>
+  <rect x="0" y="0" width="760" height="440" rx="14" fill="#ffffff"/>
+  <text x="380" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#1f2937">Five-tier testing pyramid</text>
+  <!-- tiers: apex at (380,60), base from 60 to 700 at y=420; each tier 72px tall -->
+  <polygon points="380,60 444,132 316,132" fill="#b91c1c"/>
+  <polygon points="316,132 444,132 508,204 252,204" fill="#ea580c"/>
+  <polygon points="252,204 508,204 572,276 188,276" fill="#ca8a04"/>
+  <polygon points="188,276 572,276 636,348 124,348" fill="#16a34a"/>
+  <polygon points="124,348 636,348 700,420 60,420" fill="#2563eb"/>
+  <g font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">
+    <text x="380" y="118">5</text>
+    <text x="380" y="176">4</text>
+    <text x="380" y="248">3</text>
+    <text x="380" y="320">2</text>
+    <text x="380" y="392">1</text>
+  </g>
+  <g font-size="14" fill="#111827">
+    <line x1="430" y1="112" x2="560" y2="92" stroke="#6b7280" stroke-width="1"/>
+    <text x="566" y="90">Field &amp; user mobility trials</text>
+    <text x="566" y="107" font-size="12" fill="#4b5563">O&amp;M obstacle course</text>
+  </g>
+  <g font-size="12.5" fill="#ffffff" text-anchor="middle">
+    <text x="380" y="194">Accessibility &amp; human factors</text>
+    <text x="380" y="266">Performance, latency &amp; thermal benchmarking</text>
+    <text x="380" y="338">Component &amp; hardware pipeline integration tests</text>
+    <text x="380" y="410">Unit tests: geometry, tensor math, audio panning</text>
+  </g>
+  <g font-size="12" fill="#4b5563">
+    <text x="20" y="80">Fewer, slower,</text>
+    <text x="20" y="96">closer to real users</text>
+    <text x="20" y="400">Many, fast,</text>
+    <text x="20" y="416">run on the JVM</text>
+  </g>
+</svg>

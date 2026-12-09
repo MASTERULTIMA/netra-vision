@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>tactile_paving annotation: invalid giant box vs valid perspective segments</title>
+  <rect x="0" y="0" width="760" height="380" rx="14" fill="#ffffff"/>
+
+  <rect x="20" y="20" width="350" height="340" rx="10" fill="#fef2f2"/>
+  <rect x="390" y="20" width="350" height="340" rx="10" fill="#f0fdf4"/>
+  <text x="195" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="#b91c1c">✗ INVALID — giant enclosure</text>
+  <text x="565" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="#15803d">✓ VALID — perspective segments</text>
+
+  <!-- left: sidewalk trapezoid + converging yellow strip -->
+  <polygon points="150,70 240,70 350,340 40,340" fill="#d6d3d1"/>
+  <polygon points="186,70 204,70 250,340 150,340" fill="#facc15"/>
+  <g stroke="#ca8a04" stroke-width="2">
+    <line x1="190" y1="100" x2="210" y2="100"/><line x1="183" y1="140" x2="215" y2="140"/>
+    <line x1="176" y1="185" x2="222" y2="185"/><line x1="168" y1="235" x2="230" y2="235"/>
+    <line x1="160" y1="290" x2="240" y2="290"/>
+  </g>
+  <rect x="44" y="66" width="302" height="274" fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="9 6"/>
+  <text x="195" y="354" text-anchor="middle" font-size="12" fill="#7f1d1d">one box around the whole sidewalk</text>
+
+  <!-- right: same scene -->
+  <polygon points="520,70 610,70 720,340 410,340" fill="#d6d3d1"/>
+  <polygon points="556,70 574,70 620,340 520,340" fill="#facc15"/>
+  <g stroke="#ca8a04" stroke-width="2">
+    <line x1="560" y1="100" x2="580" y2="100"/><line x1="553" y1="140" x2="585" y2="140"/>
+    <line x1="546" y1="185" x2="592" y2="185"/><line x1="538" y1="235" x2="600" y2="235"/>
+    <line x1="530" y1="290" x2="610" y2="290"/>
+  </g>
+  <!-- segment boxes (far, mid, near) -->
+  <rect x="552" y="70" width="30" height="62" fill="none" stroke="#16a34a" stroke-width="3"/>
+  <rect x="540" y="136" width="56" height="88" fill="none" stroke="#16a34a" stroke-width="3"/>
+  <rect x="520" y="228" width="100" height="112" fill="none" stroke="#16a34a" stroke-width="3"/>
+  <g font-size="12" fill="#14532d">
+    <line x1="584" y1="100" x2="640" y2="92" stroke="#15803d" stroke-width="1.5"/><text x="644" y="96">far segment</text>
+    <line x1="598" y1="180" x2="650" y2="170" stroke="#15803d" stroke-width="1.5"/><text x="654" y="174">mid segment</text>
+    <line x1="622" y1="280" x2="660" y2="262" stroke="#15803d" stroke-width="1.5"/><text x="664" y="266">near segment</text>
+  </g>
+  <text x="565" y="354" text-anchor="middle" font-size="12" fill="#14532d">3–5 tiles or ~1.5 m per box</text>
+</svg>

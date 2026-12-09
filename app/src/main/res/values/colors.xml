@@ -1,8 +1,0 @@
-<resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
-    <color name="hazard_green">#00E676</color>
-    <color name="hazard_yellow">#FFD600</color>
-    <color name="hazard_red">#FF1744</color>
-    <color name="overlay_bg">#99000000</color>
-</resources>
