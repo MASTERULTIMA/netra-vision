@@ -1,0 +1,11 @@
+{
+ "model_id": "sanpo-seg-v1-R2_portrait",
+ "model_asset": "assets/models/sanpo_seg_v1_R2_portrait_320x480_fp32.tflite",
+ "model_sha256": "6c6e2a47a7342fb4ba544d87a3ed1da84862fe3e657d1026e250d26522d63407",
+ "input": {"width": 320, "height": 480, "layout": "NCHW", "color": "RGB", "range": "0..1", "normalization": "in_graph_imagenet", "resize": "area"},
+ "classes": ["walkable_surface", "not_walkable", "edge_dropoff"],
+ "conf_min_display": 0.6,
+ "source": "SANPO_Seg_Replay_v1/export/R2_portrait_320x480 (parity 0.999993 vs PyTorch); checkpoint SANPO_Seg_Experiment_v1/runs/R2_B_random_all/best.pt",
+ "status": "ENGINEERING PROTOTYPE, debug/profile builds only, owner permission 2026-12-10. Not validated. Never spoken or used as guidance.",
+ "attribution": "SANPO dataset (Google), CC BY 4.0; R2 trained by NETRA-VISION from random initialisation"
+}

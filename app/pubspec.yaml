@@ -70,6 +70,11 @@ flutter:
   # Model descriptors (and, once exported, model files) for on-device detection.
   assets:
     - assets/models/
+    # ENGINEERING PROTOTYPE (debug navigation demo): replay pack of the
+    # development clip. Shown only in debug/profile builds.
+    - assets/nav_demo/
+    - assets/nav_demo/photos/
+    - assets/nav_demo/maps/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

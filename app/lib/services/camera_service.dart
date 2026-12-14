@@ -34,3 +34,41 @@ abstract class CameraService {
   /// with every result, that the input is not the live camera.
   String? get inputDisclosure;
 }
+
+/// One YUV 4:2:0 camera frame as delivered by the image stream, plus the
+/// clockwise rotation that makes it upright.
+class YuvFrame {
+  const YuvFrame({
+    required this.width,
+    required this.height,
+    required this.y,
+    required this.u,
+    required this.v,
+    required this.yRowStride,
+    required this.uvRowStride,
+    required this.uvPixelStride,
+    required this.rotationDegrees,
+  });
+
+  final int width;
+  final int height;
+  final Uint8List y;
+  final Uint8List u;
+  final Uint8List v;
+  final int yRowStride;
+  final int uvRowStride;
+  final int uvPixelStride;
+
+  /// 0, 90, 180 or 270.
+  final int rotationDegrees;
+}
+
+/// Optional capability: a continuous stream of frames without taking photos.
+/// Frames are held in memory only.
+abstract class FrameStreamCamera {
+  /// Starts delivering frames. Throws [CameraFailure] when unsupported.
+  Future<void> startFrames(void Function(YuvFrame frame) onFrame);
+
+  /// Stops the stream. Safe to call when no stream is running.
+  Future<void> stopFrames();
+}

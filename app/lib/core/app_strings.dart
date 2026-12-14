@@ -179,4 +179,26 @@ class AppStrings {
       'Gagal mengambil gambar dari kamera. Coba lagi.';
   static const String detectionFailed =
       'Analisis gambar gagal, jadi tidak ada hasil.';
+
+  // ENGINEERING PROTOTYPE: visual navigation demo for the team (debug and
+  // profile builds only). Nothing here is spoken or given as guidance.
+  static const String navigationDemoEntry = 'DEMO NAVIGASI (DEBUG, TIM)';
+  static const String navDemoTitle = 'Demo navigasi: prototipe engineering';
+  static const String navDemoWarning =
+      'HANYA TAMPILAN TIM. Prediksi model, belum divalidasi. Bukan arahan '
+      'berjalan dan bukan tanda jalur aman. Tidak ada yang diucapkan.';
+  static const String navDemoSourceReplay =
+      'SUMBER: REPLAY (hasil dihitung offline di laptop)';
+  static const String navDemoSourceLive =
+      'SUMBER: LiteRT LANGSUNG (model berjalan di perangkat ini)';
+  static const String navDemoLiveUnavailable =
+      'LiteRT langsung tidak tersedia; layar menampilkan replay.';
+  static const String navDemoWalkable = 'Permukaan jalan (prediksi)';
+  static const String navDemoBlocked = 'Terhalang (prediksi)';
+  static const String navDemoEdge = 'Tepi/undakan (prediksi)';
+  static const String navDemoNotJudged = 'Belum bisa dinilai / di luar cakupan';
+  static const String navDemoNearZones = 'Zona dekat (sepertiga bawah gambar)';
+  static const String navDemoLeft = 'KIRI';
+  static const String navDemoCentre = 'TENGAH';
+  static const String navDemoRight = 'KANAN';
 }

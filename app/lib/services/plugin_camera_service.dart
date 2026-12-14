@@ -1,15 +1,15 @@
 import 'dart:async';
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:camera/camera.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../models/camera_status.dart';
 import 'camera_service.dart';
 
 /// [CameraService] backed by the Flutter camera plugin.
-class PluginCameraService implements CameraService {
+class PluginCameraService implements CameraService, FrameStreamCamera {
   @override
   String? get inputDisclosure => null;
 
@@ -99,6 +99,59 @@ class PluginCameraService implements CameraService {
           // Already gone or not deletable; the OS clears the cache folder.
         }
       }
+    }
+  }
+
+  @override
+  Future<void> startFrames(void Function(YuvFrame frame) onFrame) async {
+    final controller = _controller;
+    if (controller == null || !controller.value.isInitialized) {
+      throw const CameraFailure(
+        CameraFailure.runtimeError,
+        'The camera is not open.',
+      );
+    }
+    final sensor = controller.description.sensorOrientation;
+    try {
+      await controller.startImageStream((CameraImage image) {
+        if (image.format.group != ImageFormatGroup.yuv420 ||
+            image.planes.length < 3) {
+          return;
+        }
+        final device = switch (controller.value.deviceOrientation) {
+          DeviceOrientation.portraitUp => 0,
+          DeviceOrientation.landscapeLeft => 90,
+          DeviceOrientation.portraitDown => 180,
+          DeviceOrientation.landscapeRight => 270,
+        };
+        final p = image.planes;
+        onFrame(
+          YuvFrame(
+            width: image.width,
+            height: image.height,
+            y: p[0].bytes,
+            u: p[1].bytes,
+            v: p[2].bytes,
+            yRowStride: p[0].bytesPerRow,
+            uvRowStride: p[1].bytesPerRow,
+            uvPixelStride: p[1].bytesPerPixel ?? 1,
+            rotationDegrees: (sensor - device + 360) % 360,
+          ),
+        );
+      });
+    } on CameraException catch (error) {
+      throw CameraFailure(error.code, error.description);
+    }
+  }
+
+  @override
+  Future<void> stopFrames() async {
+    final controller = _controller;
+    if (controller == null || !controller.value.isStreamingImages) return;
+    try {
+      await controller.stopImageStream();
+    } catch (_) {
+      // Stopping is best effort.
     }
   }
 

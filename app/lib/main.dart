@@ -5,6 +5,7 @@ import 'core/app_strings.dart';
 import 'detection/litert_backend.dart';
 import 'detection/object_detector.dart';
 import 'screen/camera_screen.dart';
+import 'screen/navigation_demo_screen.dart';
 import 'services/camera_service.dart';
 import 'services/plugin_camera_service.dart';
 import 'services/speech_service.dart';
@@ -70,12 +71,19 @@ void main() {
 }
 
 class NetraVisionApp extends StatelessWidget {
-  const NetraVisionApp({
+  NetraVisionApp({
     super.key,
     required this.cameraService,
     required this.detector,
     required this.speechService,
+    this.navigationDemo = !kReleaseMode,
   });
+
+  /// ENGINEERING PROTOTYPE: debug/profile builds show an entry to the visual
+  /// navigation demo (owner permission 2026-12-10). Release builds never do.
+  final bool navigationDemo;
+
+  final GlobalKey<NavigatorState> _navigator = GlobalKey<NavigatorState>();
 
   final CameraService cameraService;
   final ObjectDetector detector;
@@ -85,12 +93,23 @@ class NetraVisionApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      navigatorKey: _navigator,
       title: AppStrings.appTitle,
       theme: ThemeData(brightness: Brightness.dark, useMaterial3: true),
       home: CameraScreen(
         cameraService: cameraService,
         detector: detector,
         speechService: speechService,
+        onOpenNavigationDemo: navigationDemo && !kReleaseMode
+            ? () async {
+                await _navigator.currentState?.push(
+                  MaterialPageRoute<void>(
+                    builder: (_) =>
+                        NavigationDemoScreen(cameraService: cameraService),
+                  ),
+                );
+              }
+            : null,
       ),
     );
   }
