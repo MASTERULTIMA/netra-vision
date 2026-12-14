@@ -25,6 +25,7 @@ class CameraScreen extends StatefulWidget {
     required this.detector,
     required this.speechService,
     this.autoScanInterval = const Duration(seconds: 3),
+    this.onOpenNavigationDemo,
   });
 
   static const Key demoBannerKey = Key('demo_banner');
@@ -44,6 +45,7 @@ class CameraScreen extends StatefulWidget {
   static const Key modeHazardsKey = Key('mode_hazards');
   static const Key autoScanKey = Key('auto_scan');
   static const Key hazardsPanelKey = Key('hazards_panel');
+  static const Key navigationDemoButtonKey = Key('navigation_demo_button');
 
   static Key findTargetKey(String classKey) => Key('find_target_$classKey');
 
@@ -53,6 +55,12 @@ class CameraScreen extends StatefulWidget {
 
   /// Interval between automatic navigation scans when enabled.
   final Duration autoScanInterval;
+
+  /// ENGINEERING PROTOTYPE, debug/profile builds only: opens the visual
+  /// navigation demo for the team. Null hides the entry (release builds).
+  /// Opens the debug navigation demo. The camera is released before it is
+  /// called and reopened when the returned future completes.
+  final Future<void> Function()? onOpenNavigationDemo;
 
   @override
   State<CameraScreen> createState() => _CameraScreenState();
@@ -112,6 +120,7 @@ class _CameraScreenState extends State<CameraScreen>
 
   /// True between the app leaving the screen and coming back.
   bool _backgrounded = false;
+  bool _inNavigationDemo = false;
 
   Future<void>? _pendingCameraStart;
 
@@ -164,6 +173,11 @@ class _CameraScreenState extends State<CameraScreen>
         });
       }
     } else if (state == AppLifecycleState.resumed && _backgrounded) {
+      if (_inNavigationDemo) {
+        // The demo screen owns the camera while it is open.
+        _backgrounded = false;
+        return;
+      }
       // Back in front: reopen the camera. This also retries after the user
       // has granted the permission in Android settings.
       _backgrounded = false;
@@ -338,6 +352,33 @@ class _CameraScreenState extends State<CameraScreen>
     });
     if (!_screenReaderActive) {
       unawaited(_speak(status.spokenSummary));
+    }
+  }
+
+  /// Gives the camera to the navigation demo and takes it back afterwards.
+  Future<void> _openNavigationDemo() async {
+    final open = widget.onOpenNavigationDemo;
+    if (open == null || _inNavigationDemo) return;
+    _inNavigationDemo = true;
+    _stopAutoScan();
+    _gate.clearPending();
+    _scanGeneration += 1;
+    _cameraGeneration += 1;
+    await _releaseCamera();
+    if (mounted) {
+      setState(() {
+        _autoScan = false;
+        _scanning = false;
+        _status = const CameraStatus.initializing();
+      });
+    }
+    try {
+      await open();
+    } finally {
+      _inNavigationDemo = false;
+      if (mounted && !_backgrounded) {
+        unawaited(_startCameraAndAnnounce(announceReady: false));
+      }
     }
   }
 
@@ -717,7 +758,12 @@ class _CameraScreenState extends State<CameraScreen>
           // Room for the full safety notice even on short phones.
           constraints: BoxConstraints(maxHeight: h * 0.20),
           child: SingleChildScrollView(
-            child: _HeaderPanel(detector: _detector),
+            child: _HeaderPanel(
+              detector: _detector,
+              onOpenNavigationDemo: widget.onOpenNavigationDemo == null
+                  ? null
+                  : _openNavigationDemo,
+            ),
           ),
         ),
         ..._disclosureStrip(),
@@ -766,7 +812,13 @@ class _CameraScreenState extends State<CameraScreen>
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        _HeaderPanel(detector: _detector),
+                        _HeaderPanel(
+                          detector: _detector,
+                          onOpenNavigationDemo:
+                              widget.onOpenNavigationDemo == null
+                              ? null
+                              : _openNavigationDemo,
+                        ),
                         _controlColumn(),
                       ],
                     ),
@@ -990,9 +1042,10 @@ const Color _baselineColor = Color(0xFF90CAF9);
 const Color _errorColor = Color(0xFFFFCDD2);
 
 class _HeaderPanel extends StatelessWidget {
-  const _HeaderPanel({required this.detector});
+  const _HeaderPanel({required this.detector, this.onOpenNavigationDemo});
 
   final ObjectDetector detector;
+  final VoidCallback? onOpenNavigationDemo;
 
   @override
   Widget build(BuildContext context) {
@@ -1081,6 +1134,20 @@ class _HeaderPanel extends StatelessWidget {
             textAlign: TextAlign.center,
             style: TextStyle(color: Colors.white, fontSize: 12),
           ),
+          if (onOpenNavigationDemo != null)
+            Align(
+              alignment: Alignment.center,
+              child: TextButton.icon(
+                key: CameraScreen.navigationDemoButtonKey,
+                onPressed: onOpenNavigationDemo,
+                icon: const Icon(Icons.science_outlined, size: 18),
+                label: const Text(AppStrings.navigationDemoEntry),
+                style: TextButton.styleFrom(
+                  foregroundColor: const Color(0xFFFFE082),
+                  visualDensity: VisualDensity.compact,
+                ),
+              ),
+            ),
         ],
       ),
     );

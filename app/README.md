@@ -110,6 +110,27 @@ gh release download --repo MASTERULTIMA/netra-vision --pattern '*.tflite' --dir 
 
 **Licence:** `yolo11n.pt` and files exported from it are AGPL-3.0 (Ultralytics). This repository is therefore licensed AGPL-3.0 (see [`LICENSE`](../LICENSE)), and the model and APK in the Release are distributed under the same licence.
 
+## Navigation demo: engineering prototype (debug builds only, since 2026-12-10)
+
+Debug and profile builds show **DEMO NAVIGASI (DEBUG, TIM)** under the safety notice. Release builds never show it. The screen shows walkable-surface segmentation from the SANPO-trained R2 model (`lib/segmentation/`, separate from YOLO):
+
+- an overlay with four classes: walkable / blocked / edge / not judged;
+- three near zones (left, centre, right) in the lower third of the frame;
+- the model identity and a time stamp.
+
+It has three sources:
+
+- **Replay**: maps computed offline for a development clip.
+- **Live LiteRT**: the same photos, re-run on the device.
+- **Live camera**: the camera image stream feeds the model continuously. About 4.4 fps was measured on a Galaxy S24 Ultra in a debug build. While the demo is open, the main screen hands the camera over and reopens it when you go back.
+
+Rules for this screen:
+
+- It is a visual display for the team only. Nothing is spoken, and no prediction is shown as walking guidance or as a safe path.
+- Field validation is Pilot S0, not this demo.
+- Known failures: carpet is marked blocked, steps are missed, and some walls are marked walkable.
+- The R2 weights and the replay pack are local only; see `assets/nav_demo/README.md`.
+
 ## Modes
 
 - **Navigasi**: one photo per tap, or an optional automatic scan every 3 s. Names COCO objects from a fixed list of 23 classes (people, vehicles, street furniture, animals including cows and horses, indoor furniture) with a coarse left, centre or right position. It never says that a path is clear or safe and does not estimate distance.
